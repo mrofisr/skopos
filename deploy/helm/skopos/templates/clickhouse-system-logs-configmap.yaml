@@ -1,0 +1,22 @@
+{{- if .Values.clickhouse.systemLogs.enabled }}
+{{- $sl := .Values.clickhouse.systemLogs }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "skopos.clickhouse.fullname" . }}-system-logs
+  labels:
+    {{- include "skopos.labels" . | nindent 4 }}
+    app.kubernetes.io/component: clickhouse
+data:
+  20-system-logs.xml: |
+    <clickhouse>
+    {{- range $sl.disabled }}
+        <{{ . }} remove="1"/>
+    {{- end }}
+    {{- range $sl.ttlTables }}
+        <{{ . }}>
+            <ttl>event_date + INTERVAL {{ int $sl.ttlDays }} DAY DELETE</ttl>
+        </{{ . }}>
+    {{- end }}
+    </clickhouse>
+{{- end }}
