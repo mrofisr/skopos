@@ -52,6 +52,22 @@ clickhouse:
     tracesDays: 7
     logsDays: 7
     metricsDays: 30
+  # ClickHouse's own system.* log tables have no TTL by default and can grow
+  # to many GiB (text_log, trace_log, metric_log). Disabled tables are removed
+  # from config; ttlTables keep ttlDays of history.
+  systemLogs:
+    enabled: true
+    ttlDays: 3
+    disabled:
+      - text_log
+      - trace_log
+      - metric_log
+      - asynchronous_metric_log
+    ttlTables:
+      - part_log
+      - query_log
+      - processors_profile_log
+      - query_views_log
   # Optional tiered storage. Disabled means the schema keeps today's
   # local-only TTL/delete behavior and no S3 configuration is mounted.
   # When enabled, all signal tables use the `tiered` storage policy and this

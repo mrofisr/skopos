@@ -630,6 +630,33 @@
             "type": "object",
             "additionalProperties": true
           }
+        },
+        "systemLogs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "ttlDays": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "disabled": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z_]+$"
+              }
+            },
+            "ttlTables": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z_]+$"
+              }
+            }
+          }
         }
       }
     },
